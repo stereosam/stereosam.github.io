@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sergey Drozdov — AI-native developer</title>
+<meta name="description" content="Five months of vibe coding. Everything I build lives under one brand — STEREO AI. Around 40 projects, all run from a harness I wrote myself: CLAUDE.md is how the agent behaves, MEMORY.md is what it remembers about each project. Application for the AI-native Developer role at Explee.">
+<meta property="og:title" content="Sergey Drozdov — AI-native developer">
+<meta property="og:description" content="Five months of vibe coding. Everything I build lives under one brand — STEREO AI. Around 40 projects, all run from a harness I wrote myself. Application for Explee.">
+<meta property="og:type" content="profile">
+<link rel="canonical" href="https://stereosam.github.io/">
+<meta property="og:url" content="https://stereosam.github.io/">
+<meta property="og:image" content="https://stereosam.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sergey Drozdov, @stereosam — AI-native developer">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sergey Drozdov",
+  "alternateName": "stereosam",
+  "jobTitle": "AI-native developer",
+  "description": "Five months of vibe coding. Runs several coding agents at once on a harness he wrote himself: a single-writer memory store, per-project status/backlog/history files, 12 custom slash commands and a Telegram bridge to the Claude Agent SDK. Around 40 projects, everything under one brand — STEREO AI.",
+  "url": "https://stereosam.github.io/",
+  "image": "https://stereosam.github.io/og.jpg",
+  "knowsAbout": [
+    "AI agents", "agentic coding", "Claude Agent SDK", "prompt and memory engineering",
+    "Python", "Rust", "Tauri", "Telegram bots", "speech recognition", "nginx", "systemd"
+  ],
+  "sameAs": [
+    "https://github.com/stereosam",
+    "https://t.me/stereosam",
+    "https://t.me/stereo_ai_bot",
+    "https://t.me/stereo_practicum_bot",
+    "https://t.me/stereo_dictator_bot",
+    "https://t.me/stereo_sync_bot"
+  ],
+  "brand": { "@type": "Brand", "name": "STEREO AI" },
+  "seeks": {
+    "@type": "Demand",
+    "name": "AI-native Developer role at Explee"
+  }
+}
+</script>
+<style>
+  /* цвета сняты пипеткой с самой фотографии: стена + красная цепь */
+  :root{
+    --wall:#c9cfd2;
+    --ink:#1c2225;
+    --ink-soft:#4a555b;
+    --accent:#e21f26;
+    --line:rgba(28,34,37,.14);
+    --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}          /* грабля 570 */
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--wall);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ───────────────── ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ───────────────── */
+  /* переключатель-сегменты: активный язык залит красным, второй — кнопка с рамкой.
+     Так видно и что это переключатель, и на каком языке ты сейчас. */
+  .lang{
+    position:fixed;top:18px;right:22px;z-index:50;
+    display:flex;align-items:center;gap:4px;
+    padding:4px;border-radius:3px;
+    background:rgba(244,246,247,.9);
+    border:1px solid rgba(28,34,37,.22);
+    box-shadow:0 2px 10px rgba(16,22,25,.09);
+    backdrop-filter:saturate(150%) blur(6px);
+    -webkit-backdrop-filter:saturate(150%) blur(6px);
+  }
+  .lang button{
+    font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.12em;
+    background:none;border:1px solid transparent;border-radius:2px;
+    padding:8px 14px;margin:0;cursor:pointer;line-height:1;
+    color:var(--ink-soft);
+    transition:color .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .lang button:hover{color:var(--ink);border-color:rgba(28,34,37,.28)}
+  .lang button.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .lang button.is-on:hover{background:#b8171d;border-color:#b8171d;color:#fff}
+
+  /* ───────────────── HERO ───────────────── */
+  /* фото 1200x1800 -> ширина при height:100% ровно 2/3 высоты экрана.
+     фон-полоса лежит ПОД фото во всю ширину и той же высоты,
+     поэтому её ряды совпадают с рядами фото и стыка не видно */
+  .hero{
+    /* 2/3 высоты = натуральная ширина кадра; потолок 46vw, чтобы на высоком
+       узком экране фото не съело текстовую колонку */
+    --photo-w:min(calc(100vh * 2 / 3), 46vw);
+    height:100vh;height:100dvh;
+    position:relative;overflow:hidden;
+  }
+  @supports (height:100dvh){ .hero{ --photo-w:min(calc(100dvh * 2 / 3), 46vw) } }
+
+  .hero__wall{
+    position:absolute;inset:0;
+    /* верхний слой — продолжение собственного градиента стены (влево темнее),
+       гаснет ровно на кромке фото; нижний — сама полоса края кадра */
+    background-image:
+      linear-gradient(90deg,
+        rgba(20,28,32,.075) 0,
+        rgba(20,28,32,.022) calc((100% - var(--photo-w)) * .58),
+        rgba(20,28,32,0)    calc(100% - var(--photo-w))),
+      url("edge.png");
+    background-size:100% 100%,100% 100%;
+    background-repeat:no-repeat,no-repeat;
+  }
+  /* object-position:left — если кадр приходится подрезать, режем СПРАВА,
+     левая кромка (по ней сшит фон) остаётся пиксель в пиксель */
+  .hero__photo{
+    position:absolute;right:0;top:0;
+    height:100%;width:var(--photo-w);max-width:none;display:block;
+    object-fit:cover;object-position:left center;
+  }
+
+  .type{
+    position:absolute;left:0;top:0;bottom:0;
+    right:calc(var(--photo-w) - 2vw);
+    display:flex;flex-direction:column;justify-content:center;
+    padding:6vh clamp(20px,2.5vw,54px) 6vh clamp(24px,6vw,96px);
+    gap:clamp(8px,1.1vh,18px);
+  }
+  /* БЕЗ ЭТОГО строки наезжают друг на друга: у .line стоит min-height в одну строку,
+     и на невысоком экране флекс ужимает многострочный блок до неё, а текст вылезает
+     за границы и подпирает следующий. Ничего не сжимаем. */
+  .type > *{flex-shrink:0}
+  .type__kicker{
+    font-family:var(--mono);font-size:clamp(11px,.85vw,13px);
+    letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
+    margin-bottom:clamp(8px,1.6vh,22px);
+  }
+  .type__kicker b{color:var(--accent);font-weight:700}
+  .line{
+    font-family:var(--mono);
+    font-size:clamp(15px,1.45vw,23px);
+    line-height:1.55;
+    color:var(--ink);
+    max-width:26em;
+    white-space:pre-wrap;
+    min-height:1.55em;
+  }
+  .line--lead{
+    font-family:var(--sans);
+    font-size:clamp(26px,3.3vw,54px);
+    font-weight:800;letter-spacing:-.02em;line-height:1.1;
+    max-width:15em;min-height:1.1em;
+  }
+  /* имя и ник в одной строке, по базовой линии; на узком — ник переносится */
+  .lead-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1em .7em}
+  /* всё, что вшито в печатающийся текст, проявляется, когда допечаталась его строка */
+  [data-after]{opacity:0;transition:opacity .45s ease}
+  [data-after].is-in{opacity:1}
+  .ilink{
+    font-family:var(--mono);color:var(--accent);text-decoration:none;white-space:nowrap;
+    border-bottom:1px solid transparent;
+    transition:opacity .45s ease,border-color .15s ease;
+  }
+  .ilink:hover{border-bottom-color:currentColor}
+  .handle{font-size:clamp(26px,2.1vw,34px)}
+  /* бренд подчёркнут всегда, а не по наведению — иначе не читается как ссылка */
+  .brand{
+    font-size:inherit;font-weight:700;letter-spacing:.02em;
+    border-bottom:0;
+    text-decoration:underline;
+    text-decoration-thickness:2px;
+    text-underline-offset:4px;
+  }
+  .brand:hover{color:#b8171d;text-decoration-thickness:3px}
+  /* эмодзи выше и толще шрифта строки: без зажатой высоты он раздувает
+     строку и толкает всё, что ниже. line-height:1 + inline-block гасят это. */
+  .emo{
+    display:inline-block;line-height:1;
+    font-size:.92em;vertical-align:-.06em;margin-left:.3em;
+  }
+  .line--dim{color:var(--ink-soft)}
+  .caret{
+    display:inline-block;width:.6em;height:1.05em;
+    vertical-align:-.16em;margin-left:.08em;
+    background:var(--accent);
+    animation:blink 1s steps(1,end) infinite;
+  }
+  .caret.is-idle{animation-duration:1.1s}
+  @keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+
+  .hero__cta{
+    margin-top:clamp(14px,3vh,34px);
+    display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;
+    opacity:0;transform:translateY(8px);
+    transition:opacity .5s ease,transform .5s ease;
+  }
+  .hero__cta.is-in{opacity:1;transform:none}
+  .btn{
+    font-family:var(--mono);font-size:14px;text-decoration:none;
+    padding:11px 18px;border-radius:2px;
+    border:1px solid var(--ink);color:var(--ink);
+    transition:background .18s ease,color .18s ease;
+  }
+  .btn:hover{background:var(--ink);color:var(--wall)}
+  .btn--accent{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn--accent:hover{background:#b8171d;border-color:#b8171d;color:#fff}
+  .btn--sm{padding:8px 15px;font-size:13px;cursor:pointer}
+  .btn[disabled]{opacity:.45;cursor:default;pointer-events:none}
+  .audio{display:flex;flex-wrap:wrap;gap:9px 10px;margin-top:2px}
+  a.btn--sm{display:inline-block}
+
+  /* список готовых проектов: имя-ссылка + пояснение */
+  .plist{
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-direction:column;gap:5px;
+    font-family:var(--mono);font-size:clamp(14px,1.3vw,20px);line-height:1.5;
+  }
+  /* строка — обычный текст, а не флекс: длинное описание переносится словами
+     сразу за именем, а не отдельным блоком под ним */
+  .plist li{display:block;padding-left:1.1em;text-indent:-1.1em}
+  .plist__a{
+    font-size:inherit;font-weight:700;
+    text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;
+  }
+  .plist__a:hover{color:#b8171d}
+  .plist span{color:var(--ink-soft)}
+
+  /* ───────────────── ПРОСМОТР ФАЙЛОВ ───────────────── */
+  .sv-wrap{
+    position:fixed;inset:0;z-index:80;
+    display:flex;align-items:center;justify-content:center;
+    padding:4vh 3vw;
+    background:rgba(16,22,25,.62);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  }
+  .sv{
+    width:min(980px,100%);max-height:88vh;
+    display:flex;flex-direction:column;
+    background:#12181b;border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 26px 70px rgba(0,0,0,.42);
+  }
+  .sv__top{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.1);
+    background:#12181b;position:sticky;top:0;z-index:2;
+  }
+  .sv__tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{
+    font-family:var(--mono);font-size:12.5px;
+    background:none;border:1px solid transparent;border-radius:2px;
+    color:rgba(255,255,255,.55);padding:7px 12px;cursor:pointer;
+    transition:color .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .tab:hover{color:#fff}
+  .tab.is-on{color:#fff;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+  .sv__dl{
+    margin-left:auto;font-family:var(--mono);font-size:12.5px;
+    color:#ff5a60;text-decoration:none;padding:7px 10px;white-space:nowrap;
+  }
+  .sv__dl:hover{text-decoration:underline}
+  /* кнопка закрытия с подписью и рамкой: на телефоне голый крестик читался как мусор */
+  .sv__x{
+    font-family:var(--mono);font-size:12.5px;line-height:1;white-space:nowrap;
+    background:none;cursor:pointer;padding:8px 12px;border-radius:2px;
+    border:1px solid rgba(255,255,255,.24);color:rgba(255,255,255,.8);
+  }
+  .sv__x:hover{color:#fff;border-color:rgba(255,255,255,.5)}
+  .sv__code{
+    margin:0;padding:18px 20px;overflow:auto;
+    font-family:var(--mono);font-size:12.5px;line-height:1.65;
+    color:#d6dde1;white-space:pre;tab-size:2;
+  }
+  /* телефон: вкладки и «Закрыть» в первой строке, скачивание — во второй.
+     Раньше крестик уезжал под вкладки и было непонятно, чем закрывать. */
+  @media(max-width:900px){
+    .sv-wrap{padding:0}
+    .sv{max-height:100vh;max-height:100dvh;height:100%;border:0}
+    .sv__top{padding:10px 12px;row-gap:8px}
+    .sv__tabs{order:1;flex:1 1 auto}
+    .sv__x{order:2;margin-left:auto}
+    .sv__dl{order:3;flex:1 0 100%;margin-left:0;padding:2px 0 0}
+    .sv__code{font-size:12px;line-height:1.8;padding:16px 14px 40px}
+  }
+
+
+  /* ───────────────── MOBILE ───────────────── */
+  @media(max-width:900px){
+    .lang{top:14px;right:14px;padding:6px 10px}
+    .hero{
+      height:auto;min-height:100vh;min-height:100dvh;
+      background-image:url("edge.png");background-size:100% 100%;
+    }
+    .hero__wall{position:static;background:none}
+    /* на узком экране фото масштабируется иначе, чем полоса-фон, поэтому
+       ряды уже не совпадают — растушёвываем левую кромку кадра в стену */
+    .hero__photo{
+      right:-14%;top:auto;bottom:0;height:58%;width:auto;z-index:1;
+      -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 16%);
+              mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 16%);
+    }
+    .type{
+      position:relative;right:auto;bottom:auto;z-index:2;
+      min-height:100vh;min-height:100dvh;
+      padding:9vh 22px 52vh;
+      justify-content:flex-start;
+      background:linear-gradient(180deg,
+        rgba(201,207,210,.96) 0%,
+        rgba(201,207,210,.96) 46%,
+        rgba(201,207,210,.55) 62%,
+        rgba(201,207,210,0) 74%);
+    }
+    .line{max-width:none}
+    .line--lead{max-width:11em}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .caret{animation:none}
+    .hero__cta{opacity:1;transform:none;transition:none}
+  }
+</style>
+<!-- без скриптов текст всё равно лежит в разметке; здесь просто снимаем
+     прозрачность с блоков, которые обычно проявляет печать -->
+<noscript><style>[data-after],.hero__cta{opacity:1}</style></noscript>
+</head>
+<body>
+
+<div class="lang" id="lang">
+  <button type="button" data-lang="en" class="is-on">EN</button>
+  <button type="button" data-lang="ru">RU</button>
+</div>
+
+<section class="hero">
+  <div class="hero__wall">
+    <div class="type" id="type">
+      <div class="type__kicker" data-i18n="kicker">Application &middot; <b>Explee</b> &middot; AI-native developer</div>
+      <div class="lead-row">
+        <div class="line line--lead" data-line>I'm Sergey Drozdov</div>
+        <a class="ilink handle" data-after="0" href="https://t.me/stereosam" target="_blank" rel="noopener">@stereosam</a>
+      </div>
+      <div class="line"><span data-line>Five months of vibe coding. Everything I build lives under one brand — </span><a class="ilink brand" data-after="1" href="https://t.me/stereo_ai_bot" target="_blank" rel="noopener">STEREO AI</a></div>
+      <div class="line"><span data-line>Put on the dolphin track — it sets the mood</span><span class="emo" data-after="2">🐬</span></div>
+      <div class="audio" id="audio-row" data-after="2">
+        <button type="button" class="btn btn--sm btn--accent" id="a-play">Play</button>
+        <a class="btn btn--sm" id="a-dl" href="https://bot.stereosam.ru/explee/dolphins.mp3" download="Eduard Artemyev - Govoryat delfiny.mp3">Download</a>
+        <button type="button" class="btn btn--sm" id="a-skip">Skip</button>
+      </div>
+      <div class="line" data-line>Here's how I run projects: CLAUDE.md is how the agent behaves, MEMORY.md is what it remembers about each one.</div>
+      <div class="audio" id="files-row" data-after="3">
+        <button type="button" class="btn btn--sm btn--accent" id="f-open">Open</button>
+        <a class="btn btn--sm" id="f-dl" href="CLAUDE.md" download="CLAUDE.md">Download</a>
+      </div>
+      <div class="line line--dim" data-line>Around 40 projects so far.</div>
+      <div class="line" data-line>Furthest along right now:</div>
+      <ul class="plist" data-after="5">
+        <li>
+          <a class="ilink plist__a" href="https://t.me/stereo_practicum_bot" target="_blank" rel="noopener" data-i18n="p1_name">STEREO Practicum</a>
+          <span data-i18n="p1_note">— ~50 people taught in person</span>
+        </li>
+        <li>
+          <a class="ilink plist__a" href="https://t.me/stereo_dictator_bot" target="_blank" rel="noopener" data-i18n="p2_name">STEREO Dictator</a>
+          <span data-i18n="p2_note">— voice input and transcription: TG Bot &amp; Win App</span>
+        </li>
+        <li>
+          <a class="ilink plist__a" href="https://t.me/stereo_sync_bot" target="_blank" rel="noopener" data-i18n="p3_name">STEREO Sync</a>
+          <span data-i18n="p3_note">— keeps cloud and desktop in sync: Yandex Disk, Google Drive and more</span>
+        </li>
+      </ul>
+      <div class="hero__cta" id="cta">
+        <a class="btn btn--accent" href="https://github.com/stereosam" target="_blank" rel="noopener" data-i18n="cta1">GitHub</a>
+        <a class="btn" href="https://t.me/stereosam" target="_blank" rel="noopener" data-i18n="cta2">Message me</a>
+      </div>
+    </div>
+  </div>
+  <img class="hero__photo" src="photo.jpg" alt="" fetchpriority="high" decoding="async">
+</section>
+
+<!-- просмотр файлов: накладной слой, чтобы не растягивать первый экран
+     (герой ростом ровно в окно — вставка кода внутрь его бы порвала) -->
+<div class="sv-wrap" id="sv" hidden>
+  <div class="sv" role="dialog" aria-modal="true" aria-label="CLAUDE.md / MEMORY.md">
+    <div class="sv__top">
+      <div class="sv__tabs">
+        <button type="button" class="tab is-on" data-file="CLAUDE.md">CLAUDE.md</button>
+        <button type="button" class="tab" data-file="MEMORY.md">MEMORY.md</button>
+      </div>
+      <a class="sv__dl" id="sv-dl" href="CLAUDE.md" download="CLAUDE.md">Download CLAUDE.md</a>
+      <button type="button" class="sv__x" id="sv-x"><span data-i18n="sv_close">Close</span> ✕</button>
+    </div>
+    <pre class="sv__code" id="sv-code"></pre>
+  </div>
+</div>
+
+
+<script>
+(function(){
+
+  var DICT = {
+    en:{
+      title:"Sergey Drozdov — AI-native developer",
+      kicker:'Application &middot; <b>Explee</b> &middot; AI-native developer',
+      lines:[
+        "I'm Sergey Drozdov",
+        "Five months of vibe coding. Everything I build lives under one brand — ",
+        "Put on the dolphin track — it sets the mood",
+        "Here's how I run projects: CLAUDE.md is how the agent behaves, MEMORY.md is what it remembers about each one.",
+        "Around 40 projects so far.",
+        "Furthest along right now:"
+      ],
+      p1_name:"STEREO Practicum", p1_note:"— ~50 people taught in person",
+      p2_name:"STEREO Dictator", p2_note:"— voice input and transcription: TG Bot & Win App",
+      p3_name:"STEREO Sync", p3_note:"— keeps cloud and desktop in sync: Yandex Disk, Google Drive and more",
+      cta1:"GitHub", cta2:"Message me", sv_close:"Close",
+      audio_on:"Play", audio_off:"Stop", audio_dl:"Download", audio_skip:"Skip", audio_err:"track won't load",
+      files_open:"Open", files_dl:"Download", files_load:"loading…", files_err:"couldn't load that file",
+
+    },
+
+    ru:{
+      title:"Сергей Дроздов — AI-native разработчик",
+      kicker:'Отклик &middot; <b>Explee</b> &middot; AI-native developer',
+      lines:[
+        "Я — Сергей Дроздов",
+        "Занимаюсь вайбкодингом 5 месяцев. Всё живёт под зонтичным брендом ",
+        "Для атмосферы включите трек про дельфинов",
+        "Веду проекты так: в CLAUDE.md — поведение агента, в MEMORY.md — память по проектам.",
+        "Всего около 40 проектов.",
+        "Сейчас самые готовые:"
+      ],
+      p1_name:"STEREO Практикум", p1_note:"— около 50 офлайн-учеников",
+      p2_name:"STEREO Dictator", p2_note:"— голосовой ввод и транскрибация: TG Bot & Win App",
+      p3_name:"STEREO Sync", p3_note:"— синхронизация облака и десктопа: Яндекс.Диск, Google Drive и другие",
+      cta1:"GitHub", cta2:"Написать мне", sv_close:"Закрыть",
+      audio_on:"Включить", audio_off:"Выключить", audio_dl:"Скачать", audio_skip:"Пропустить", audio_err:"трек недоступен",
+      files_open:"Открыть", files_dl:"Скачать", files_load:"читаю…", files_err:"файл недоступен",
+
+    }
+  };
+
+  var els    = Array.prototype.slice.call(document.querySelectorAll('[data-line]'));
+  var afters = Array.prototype.slice.call(document.querySelectorAll('[data-after]'));
+  var cta    = document.getElementById('cta');
+  var caret  = document.createElement('span');
+  caret.className = 'caret';
+
+  // ссылки, вшитые в печатающийся текст: показываем ту, чья строка допечаталась
+  function showAfter(i){
+    afters.forEach(function(el){
+      if (i === null || +el.getAttribute('data-after') === i) el.classList.add('is-in');
+    });
+  }
+  function hideAfters(){ afters.forEach(function(el){ el.classList.remove('is-in'); }); }
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var run = 0;   // поколение: смена языка отменяет незавершённую печать
+
+  // ─── трек «для атмосферы» ────────────────────────────────────────────────
+  // Браузеры не дают запустить звук сами по себе — нужен клик человека,
+  // поэтому кнопка, а не автоплей. Трек грузится только по нажатию (preload=none).
+  var aPlay = document.getElementById('a-play');
+  var aDl   = document.getElementById('a-dl');
+  var aSkip = document.getElementById('a-skip');
+  var aEl   = null, playing = false, broken = false;
+
+  // печать замирает на строке про трек и ждёт нажатия — любого из трёх
+  var pending = null;
+  function releaseGate(){ var p = pending; pending = null; if (p) p(); }
+
+  function syncAudio(){
+    var d = DICT[document.documentElement.lang] || DICT.en;
+    aPlay.textContent = broken ? d.audio_err : (playing ? d.audio_off : d.audio_on);
+    aPlay.disabled = broken;
+    aDl.textContent = d.audio_dl;
+    aSkip.textContent = d.audio_skip;
+  }
+
+  function fail(){ broken = true; playing = false; syncAudio(); }
+
+  aDl.addEventListener('click', releaseGate);
+
+  aPlay.addEventListener('click', function(){
+    releaseGate();
+    if (broken) return;
+    if (!aEl){
+      // абсолютный адрес: страница живёт на двух хостах, а трек — только на одном
+      aEl = new Audio('https://bot.stereosam.ru/explee/dolphins.mp3');
+      aEl.loop = true;
+      aEl.volume = 0.55;
+      aEl.addEventListener('error', fail);
+    }
+    if (playing){ aEl.pause(); playing = false; syncAudio(); return; }
+    var p = aEl.play();
+    if (p && p.catch) p.catch(fail);
+    playing = true; syncAudio();
+  });
+
+  // «Пропустить» только пускает текст дальше. Кнопки остаются на месте:
+  // человек может вернуться и включить трек позже.
+  aSkip.addEventListener('click', releaseGate);
+
+  // ─── просмотр CLAUDE.md / MEMORY.md ──────────────────────────────────────
+  var svWrap = document.getElementById('sv');
+  var svCode = document.getElementById('sv-code');
+  var svDl   = document.getElementById('sv-dl');
+  var fOpen  = document.getElementById('f-open');
+  var fDl    = document.getElementById('f-dl');
+  var tabs   = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var cache  = {};                    // файл читаем один раз за визит
+  var active = 'CLAUDE.md';
+
+  function syncFiles(){
+    var d = DICT[document.documentElement.lang] || DICT.en;
+    fOpen.textContent = d.files_open;
+    fDl.textContent   = d.files_dl;
+    svDl.textContent  = d.files_dl + ' ' + active;
+    fDl.setAttribute('href', active);   fDl.setAttribute('download', active);
+    svDl.setAttribute('href', active);  svDl.setAttribute('download', active);
+  }
+
+  function load(name){
+    var d = DICT[document.documentElement.lang] || DICT.en;
+    if (cache[name]){ svCode.textContent = cache[name]; return; }
+    svCode.textContent = d.files_load;
+    fetch(name, {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw 0; return r.text(); })
+      .then(function(t){ cache[name] = t; if (active === name) svCode.textContent = t; })
+      .catch(function(){ if (active === name) svCode.textContent = d.files_err + ' — ' + name; });
+  }
+
+  function pick(name){
+    active = name;
+    tabs.forEach(function(t){ t.classList.toggle('is-on', t.getAttribute('data-file') === name); });
+    syncFiles();
+    load(name);
+  }
+
+  function svOpen(){
+    svWrap.hidden = false;
+    document.body.style.overflow = 'hidden';
+    load(active);
+  }
+  function svClose(){
+    svWrap.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  fOpen.addEventListener('click', svOpen);
+  document.getElementById('sv-x').addEventListener('click', svClose);
+  svWrap.addEventListener('click', function(e){ if (e.target === svWrap) svClose(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !svWrap.hidden) svClose(); });
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ pick(t.getAttribute('data-file')); });
+  });
+
+  function paintStatic(lang){
+    var d = DICT[lang];
+    document.documentElement.lang = lang;
+    document.title = d.title;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v = d[el.getAttribute('data-i18n')];
+      if (v == null) return;
+      if (v.indexOf('<') > -1) el.innerHTML = v; else el.textContent = v;
+    });
+    syncAudio();                        // подписи кнопок не сбрасываем в «Включить», если играет
+    syncFiles();
+  }
+
+  function reveal(){
+    caret.classList.add('is-idle');
+    cta.classList.add('is-in');
+  }
+
+  function fill(lang){
+    var d = DICT[lang];
+    els.forEach(function(el,i){ el.textContent = d.lines[i] || ''; });
+    els[els.length-1].appendChild(caret);
+    showAfter(null);
+    reveal();
+  }
+
+  function type(lang){
+    var d = DICT[lang], mine = ++run, li = 0, ci = 0;
+    var SPEED = 13, JITTER = 16, PAUSE = 380, START = 350;
+    var GATE = 2;                               // строка про трек — на ней ждём нажатия
+    // режем по символам, а не по кодовым единицам: эмодзи занимает две,
+    // и посимвольная нарезка показала бы половинку дельфина
+    var CH = d.lines.map(function(s){ return Array.from(s); });
+    els.forEach(function(el){ el.textContent = ''; });
+    hideAfters();                               // вшитые ссылки проявятся по мере печати
+    pending = null;
+
+    (function step(){
+      if (mine !== run) return;                 // язык переключили — эта печать больше не актуальна
+      if (li >= d.lines.length){ reveal(); return; }
+
+      var el = els[li], chars = CH[li];
+      if (ci === 0) el.appendChild(caret);
+
+      if (ci < chars.length){
+        ci++;
+        caret.remove();
+        el.textContent = chars.slice(0, ci).join('');
+        el.appendChild(caret);
+        var ch = chars[ci-1], extra = 0;        // человеческий ритм: после точки дольше
+        if (ch === '.' || ch === ':') extra = 150;
+        else if (ch === ',' || ch === '—') extra = 70;
+        setTimeout(step, SPEED + Math.random()*JITTER + extra);
+      } else {
+        caret.remove();
+        showAfter(li);                          // строка допечаталась — показываем её ссылку
+
+        if (li === GATE){                       // строка про трек: ждём человека
+          el.appendChild(caret);                // курсор мигает — видно, что пауза, а не конец
+          caret.classList.add('is-idle');
+          pending = function(){
+            if (mine !== run) return;           // язык переключили, пока ждали
+            caret.classList.remove('is-idle');
+            caret.remove();
+            li++; ci = 0;
+            setTimeout(step, PAUSE);
+          };
+          return;
+        }
+
+        li++; ci = 0;
+        setTimeout(step, PAUSE);
+      }
+    })();
+  }
+
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#lang button'));
+  function mark(lang){
+    btns.forEach(function(b){ b.classList.toggle('is-on', b.getAttribute('data-lang') === lang); });
+  }
+
+  function apply(lang, animate){
+    paintStatic(lang);
+    mark(lang);
+    if (animate && !reduced) type(lang); else { run++; fill(lang); }
+    try { localStorage.setItem('explee_lang', lang); } catch(e){}
+  }
+
+  // выбор языка: сохранённый -> ?lang= -> английский.
+  // По языку браузера НЕ угадываем: страницу читают в Explee, английский там по умолчанию.
+  var saved = null;
+  try { saved = localStorage.getItem('explee_lang'); } catch(e){}
+  var q = (location.search.match(/[?&]lang=(en|ru)/i) || [])[1];
+  var start = saved || (q && q.toLowerCase()) || 'en';
+  if (!DICT[start]) start = 'en';
+
+  apply(start, true);
+
+  // прямая ссылка на открытый файл: /explee/#files или /explee/#MEMORY.md
+  var hash = decodeURIComponent(location.hash.slice(1));
+  if (hash === 'files' || hash === 'CLAUDE.md' || hash === 'MEMORY.md'){
+    if (hash !== 'files') pick(hash);
+    svOpen();
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var lang = b.getAttribute('data-lang');
+      if (document.documentElement.lang === lang) return;
+      apply(lang, false);                        // переключение — мгновенно, не заставляем ждать печать
+    });
+  });
+})();
+</script>
+</body>
+</html>
