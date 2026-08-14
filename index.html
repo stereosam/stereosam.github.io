@@ -58,6 +58,16 @@
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}          /* грабля 570 */
+  /* Полный текст для машин. Печать стирает видимые строки, а агент, который
+     выполняет скрипты (r.jina.ai, Perplexity, любой headless-обход), успевает
+     снять слепок на середине анимации и видит огрызок. Здесь текст лежит всегда:
+     в потоке документа, не display:none и не visibility:hidden — иначе извлекалки
+     его выбрасывают. */
+  .sr-only{
+    position:absolute;width:1px;height:1px;
+    margin:-1px;padding:0;border:0;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
   html,body{margin:0;padding:0}
   body{
     background:var(--wall);
@@ -556,10 +566,26 @@
     t.addEventListener('click', function(){ pick(t.getAttribute('data-file')); });
   });
 
+  // машинная копия текста: не зависит ни от печати, ни от паузы на треке
+  var srBox = document.createElement('div');
+  srBox.className = 'sr-only';
+  document.body.appendChild(srBox);
+
+  function syncSr(lang){
+    var d = DICT[lang];
+    srBox.textContent = [
+      d.lines.join(' '),
+      d.p1_name + ' ' + d.p1_note,
+      d.p2_name + ' ' + d.p2_note,
+      d.p3_name + ' ' + d.p3_note
+    ].join(' ');
+  }
+
   function paintStatic(lang){
     var d = DICT[lang];
     document.documentElement.lang = lang;
     document.title = d.title;
+    syncSr(lang);
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       var v = d[el.getAttribute('data-i18n')];
       if (v == null) return;
