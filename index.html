@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Sergey Drozdov — AI-native developer</title>
-<meta name="description" content="Five months of vibe coding. Everything I build lives under one brand — STEREO AI. Around 40 projects, all run from a harness I wrote myself: CLAUDE.md is how the agent behaves, MEMORY.md is what it remembers about each project. Application for the AI-native Developer role at Explee.">
+<meta name="description" content="Business owner turned AI-native developer: sold STEREOSOCKS, still runs MIXY. Five months of vibe coding, around 40 projects, 127 tasks closed in August across 10 of them — all run from a harness I wrote myself: CLAUDE.md is how the agent behaves, MEMORY.md is what it remembers about each project. Application for the AI-native Developer role at Explee.">
 <meta property="og:title" content="Sergey Drozdov — AI-native developer">
-<meta property="og:description" content="Five months of vibe coding. Everything I build lives under one brand — STEREO AI. Around 40 projects, all run from a harness I wrote myself. Application for Explee.">
+<meta property="og:description" content="Business owner turned AI-native developer: sold STEREOSOCKS, still runs MIXY. Five months of vibe coding, around 40 projects, all run from a harness I wrote myself. Application for Explee.">
 <meta property="og:type" content="profile">
 <link rel="canonical" href="https://stereosam.github.io/">
 <meta property="og:url" content="https://stereosam.github.io/">
@@ -23,7 +23,7 @@
   "name": "Sergey Drozdov",
   "alternateName": "stereosam",
   "jobTitle": "AI-native developer",
-  "description": "Five months of vibe coding. Runs several coding agents at once on a harness he wrote himself: a single-writer memory store, per-project status/backlog/history files, 11 custom slash commands and a Telegram bridge to the Claude Agent SDK. Around 40 projects, everything under one brand — STEREO AI.",
+  "description": "Business owner turned AI-native developer. Sold STEREOSOCKS, a B2B brand; still runs MIXY. Five months of vibe coding: runs several coding agents at once on a harness he wrote himself — a single-writer memory store, per-project status/backlog/history files, 11 custom slash commands and a Telegram bridge to the Claude Agent SDK. Around 40 projects, 127 tasks closed in August across 10 of them, everything under one meta-brand — STEREO AI.",
   "url": "https://stereosam.github.io/",
   "image": "https://stereosam.github.io/og.jpg",
   "knowsAbout": [
@@ -39,6 +39,18 @@
     "https://t.me/stereo_sync_bot"
   ],
   "brand": { "@type": "Brand", "name": "STEREO AI" },
+  "worksFor": {
+    "@type": "Organization",
+    "name": "MIXY",
+    "url": "https://stereosam.ru/mixedfeeling",
+    "description": "Cocktail masterclasses and events. Owner."
+  },
+  "alumniOf": {
+    "@type": "Organization",
+    "name": "STEREOSOCKS",
+    "url": "https://stereosocks.ru/",
+    "description": "B2B sock brand. Founded and sold."
+  },
   "seeks": {
     "@type": "Demand",
     "name": "AI-native Developer role at Explee"
@@ -156,18 +168,22 @@
     margin-bottom:clamp(8px,1.6vh,22px);
   }
   .type__kicker b{color:var(--accent);font-weight:700}
+  /* 42em моноширинного ≈ 70 знаков в строке — верхняя граница удобного чтения.
+     Было 26em (≈43 знака): на широком мониторе строки ломались раньше времени,
+     а текст висел узкой колонкой посреди пустого поля. Потолок кегля тоже поднят:
+     на 27 дюймах 23px выглядели мелко. */
   .line{
     font-family:var(--mono);
-    font-size:clamp(15px,1.45vw,23px);
+    font-size:clamp(15px,1.35vw,28px);
     line-height:1.55;
     color:var(--ink);
-    max-width:26em;
+    max-width:42em;
     white-space:pre-wrap;
     min-height:1.55em;
   }
   .line--lead{
     font-family:var(--sans);
-    font-size:clamp(26px,3.3vw,54px);
+    font-size:clamp(26px,3.4vw,64px);
     font-weight:800;letter-spacing:-.02em;line-height:1.1;
     max-width:15em;min-height:1.1em;
   }
@@ -182,7 +198,7 @@
     transition:opacity .45s ease,border-color .15s ease;
   }
   .ilink:hover{border-bottom-color:currentColor}
-  .handle{font-size:clamp(26px,2.1vw,34px)}
+  .handle{font-size:clamp(26px,2.1vw,40px)}
   /* бренд подчёркнут всегда, а не по наведению — иначе не читается как ссылка */
   .brand{
     font-size:inherit;font-weight:700;letter-spacing:.02em;
@@ -233,7 +249,7 @@
   .plist{
     list-style:none;margin:0;padding:0;
     display:flex;flex-direction:column;gap:5px;
-    font-family:var(--mono);font-size:clamp(14px,1.3vw,20px);line-height:1.5;
+    font-family:var(--mono);font-size:clamp(14px,1.25vw,25px);line-height:1.5;
   }
   /* строка — обычный текст, а не флекс: длинное описание переносится словами
      сразу за именем, а не отдельным блоком под ним */
@@ -357,24 +373,26 @@
         <div class="line line--lead" data-line>I'm Sergey Drozdov</div>
         <a class="ilink handle" data-after="0" href="https://t.me/stereosam" target="_blank" rel="noopener">@stereosam</a>
       </div>
-      <div class="line"><span data-line>Five months of vibe coding. Everything I build lives under one brand — </span><a class="ilink brand" data-after="1" href="https://t.me/stereo_ai_bot" target="_blank" rel="noopener">STEREO AI</a></div>
+      <div class="line"><span data-line>Five months of vibe coding. Everything I build lives under one meta-brand — </span><a class="ilink brand" data-after="1" href="https://t.me/stereo_ai_bot" target="_blank" rel="noopener">STEREO AI</a></div>
+      <!-- строка из сегментов: печатается по кускам, ссылки набираются вместе с текстом -->
+      <div class="line"><span data-part="biz_a">Before this I ran businesses: sold </span><a class="ilink brand" data-part="biz_socks" href="https://stereosocks.ru/" target="_blank" rel="noopener">STEREOSOCKS</a><span data-part="biz_b">, still running </span><a class="ilink brand" data-part="biz_mixy" href="https://stereosam.ru/mixedfeeling" target="_blank" rel="noopener">MIXY</a><span data-part="biz_c">.</span></div>
       <div class="line"><span data-line>Put on the dolphin track — it sets the mood</span><span class="emo" data-after="2">🐬</span></div>
       <div class="audio" id="audio-row" data-after="2">
         <button type="button" class="btn btn--sm btn--accent" id="a-play">Play</button>
         <a class="btn btn--sm" id="a-dl" href="https://bot.stereosam.ru/explee/dolphins.mp3" download="Eduard Artemyev - Govoryat delfiny.mp3">Download</a>
         <button type="button" class="btn btn--sm" id="a-skip">Skip</button>
       </div>
-      <div class="line" data-line>Here's how I run projects: CLAUDE.md is how the agent behaves, MEMORY.md is what it remembers about each one.</div>
+      <div class="line" data-line>Here's how I run projects: CLAUDE.md is how the agent behaves, MEMORY.md is what it remembers about each project.</div>
       <div class="audio" id="files-row" data-after="3">
         <button type="button" class="btn btn--sm btn--accent" id="f-open">Open</button>
         <a class="btn btn--sm" id="f-dl" href="CLAUDE.md" download="CLAUDE.md">Download</a>
       </div>
-      <div class="line line--dim" data-line>Around 40 projects so far.</div>
+      <div class="line line--dim" data-line>127 tasks closed in August, across 10 projects.</div>
       <div class="line" data-line>Furthest along right now:</div>
       <ul class="plist" data-after="5">
         <li>
           <a class="ilink plist__a" href="https://t.me/stereo_practicum_bot" target="_blank" rel="noopener" data-i18n="p1_name">STEREO Practicum</a>
-          <span data-i18n="p1_note">— ~50 people taught in person</span>
+          <span data-i18n="p1_note">— about 50 people taught in person</span>
         </li>
         <li>
           <a class="ilink plist__a" href="https://t.me/stereo_dictator_bot" target="_blank" rel="noopener" data-i18n="p2_name">STEREO Dictator</a>
@@ -418,15 +436,17 @@
       kicker:'Application &middot; <b>Explee</b> &middot; AI-native developer',
       lines:[
         "I'm Sergey Drozdov",
-        "Five months of vibe coding. Everything I build lives under one brand — ",
+        "Five months of vibe coding. Everything I build lives under one meta-brand — ",
         "Put on the dolphin track — it sets the mood",
-        "Here's how I run projects: CLAUDE.md is how the agent behaves, MEMORY.md is what it remembers about each one.",
-        "Around 40 projects so far.",
+        "Here's how I run projects: CLAUDE.md is how the agent behaves, MEMORY.md is what it remembers about each project.",
+        "127 tasks closed in August, across 10 projects.",
         "Furthest along right now:"
       ],
-      p1_name:"STEREO Practicum", p1_note:"— ~50 people taught in person",
+      p1_name:"STEREO Practicum", p1_note:"— about 50 people taught in person",
       p2_name:"STEREO Dictator", p2_note:"— voice input and transcription: TG Bot & Win App",
       p3_name:"STEREO Sync", p3_note:"— keeps cloud and desktop in sync: Yandex Disk, Google Drive and more",
+      biz_a:"Before this I ran businesses: sold ", biz_socks:"STEREOSOCKS",
+      biz_b:", still running ", biz_mixy:"MIXY", biz_c:".",
       cta1:"GitHub", cta2:"Message me", sv_close:"Close",
       audio_on:"Play", audio_off:"Stop", audio_dl:"Download", audio_skip:"Skip", audio_err:"track won't load",
       files_open:"Open", files_dl:"Download", files_load:"loading…", files_err:"couldn't load that file",
@@ -438,15 +458,17 @@
       kicker:'Отклик &middot; <b>Explee</b> &middot; AI-native developer',
       lines:[
         "Я — Сергей Дроздов",
-        "Занимаюсь вайбкодингом 5 месяцев. Всё живёт под зонтичным брендом ",
+        "Занимаюсь вайбкодингом 5 месяцев. Всё живёт под мета-брендом ",
         "Для атмосферы включите трек про дельфинов",
         "Веду проекты так: в CLAUDE.md — поведение агента, в MEMORY.md — память по проектам.",
-        "Всего около 40 проектов.",
+        "За август закрыто 127 задач по 10 проектам.",
         "Сейчас самые готовые:"
       ],
       p1_name:"STEREO Практикум", p1_note:"— около 50 офлайн-учеников",
       p2_name:"STEREO Dictator", p2_note:"— голосовой ввод и транскрибация: TG Bot & Win App",
       p3_name:"STEREO Sync", p3_note:"— синхронизация облака и десктопа: Яндекс.Диск, Google Drive и другие",
+      biz_a:"До этого был бизнес: ", biz_socks:"STEREOSOCKS",
+      biz_b:" продал, ", biz_mixy:"MIXY", biz_c:" веду сейчас.",
       cta1:"GitHub", cta2:"Написать мне", sv_close:"Закрыть",
       audio_on:"Включить", audio_off:"Выключить", audio_dl:"Скачать", audio_skip:"Пропустить", audio_err:"трек недоступен",
       files_open:"Открыть", files_dl:"Скачать", files_load:"читаю…", files_err:"файл недоступен",
@@ -455,6 +477,30 @@
   };
 
   var els    = Array.prototype.slice.call(document.querySelectorAll('[data-line]'));
+
+  // План печати. Строка бывает двух видов:
+  //   простая   — один элемент [data-line], текст из d.lines[i];
+  //   составная — несколько [data-part], тексты из d[ключ]. Так строка со
+  //               ссылками внутри печатается наравне с остальными, а не
+  //               выпадает готовой: движок пишет textContent и стёр бы теги,
+  //               поэтому куски — отдельные элементы.
+  var PLAN = (function(){
+    var plan = [], lineIdx = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#type .line'), function(lineEl){
+      var parts = lineEl.querySelectorAll('[data-part]');
+      if (parts.length){
+        plan.push(Array.prototype.map.call(parts, function(p){
+          return { el: p, key: p.getAttribute('data-part') };
+        }));
+      } else {
+        var target = lineEl.hasAttribute('data-line') ? lineEl : lineEl.querySelector('[data-line]');
+        if (target) plan.push([{ el: target, line: lineIdx++ }]);
+      }
+    });
+    return plan;
+  })();
+
+  function stepText(d, s){ return s.key ? (d[s.key] || '') : (d.lines[s.line] || ''); }
   var afters = Array.prototype.slice.call(document.querySelectorAll('[data-after]'));
   var cta    = document.getElementById('cta');
   var caret  = document.createElement('span');
@@ -577,7 +623,10 @@
   function syncSr(lang){
     var d = DICT[lang];
     srBox.textContent = [
-      d.lines.join(' '),
+      d.lines[0],
+      d.lines[1] + 'STEREO AI',
+      d.biz_a + d.biz_socks + d.biz_b + 'MIXY' + d.biz_c,
+      d.lines.slice(2).join(' '),
       d.p1_name + ' ' + d.p1_note,
       d.p2_name + ' ' + d.p2_note,
       d.p3_name + ' ' + d.p3_note
@@ -604,29 +653,36 @@
   }
 
   function fill(lang){
-    var d = DICT[lang];
-    els.forEach(function(el,i){ el.textContent = d.lines[i] || ''; });
-    els[els.length-1].appendChild(caret);
+    var d = DICT[lang], last = null;
+    PLAN.forEach(function(steps){
+      steps.forEach(function(s){ s.el.textContent = stepText(d, s); last = s.el; });
+    });
+    if (last) last.appendChild(caret);
     showAfter(null);
     reveal();
   }
 
   function type(lang){
-    var d = DICT[lang], mine = ++run, li = 0, ci = 0;
+    var d = DICT[lang], mine = ++run;
+    var pi = 0, si = 0, ci = 0;                 // строка плана, сегмент, символ
     var SPEED = 13, JITTER = 16, PAUSE = 380, START = 350;
     var GATE = 2;                               // строка про трек — на ней ждём нажатия
-    // режем по символам, а не по кодовым единицам: эмодзи занимает две,
-    // и посимвольная нарезка показала бы половинку дельфина
-    var CH = d.lines.map(function(s){ return Array.from(s); });
-    els.forEach(function(el){ el.textContent = ''; });
-    hideAfters();                               // вшитые ссылки проявятся по мере печати
+
+    PLAN.forEach(function(steps){
+      steps.forEach(function(s){ s.el.textContent = ''; });
+    });
+    hideAfters();
     pending = null;
 
     (function step(){
-      if (mine !== run) return;                 // язык переключили — эта печать больше не актуальна
-      if (li >= d.lines.length){ reveal(); return; }
+      if (mine !== run) return;                 // язык переключили — печать больше не актуальна
+      if (pi >= PLAN.length){ reveal(); return; }
 
-      var el = els[li], chars = CH[li];
+      var steps = PLAN[pi], s = steps[si], el = s.el;
+      // режем по символам, а не по кодовым единицам: эмодзи занимает две,
+      // и посимвольная нарезка показала бы половинку дельфина
+      var chars = Array.from(stepText(d, s));
+
       if (ci === 0) el.appendChild(caret);
 
       if (ci < chars.length){
@@ -638,26 +694,36 @@
         if (ch === '.' || ch === ':') extra = 150;
         else if (ch === ',' || ch === '—') extra = 70;
         setTimeout(step, SPEED + Math.random()*JITTER + extra);
-      } else {
-        caret.remove();
-        showAfter(li);                          // строка допечаталась — показываем её ссылку
-
-        if (li === GATE){                       // строка про трек: ждём человека
-          el.appendChild(caret);                // курсор мигает — видно, что пауза, а не конец
-          caret.classList.add('is-idle');
-          pending = function(){
-            if (mine !== run) return;           // язык переключили, пока ждали
-            caret.classList.remove('is-idle');
-            caret.remove();
-            li++; ci = 0;
-            setTimeout(step, PAUSE);
-          };
-          return;
-        }
-
-        li++; ci = 0;
-        setTimeout(step, PAUSE);
+        return;
       }
+
+      caret.remove();
+      ci = 0;
+
+      if (si < steps.length - 1){               // внутри составной строки — без паузы
+        si++;
+        step();
+        return;
+      }
+
+      var lineNo = s.line;                      // номер строки в словаре (у составной его нет)
+      if (lineNo != null) showAfter(lineNo);
+
+      if (lineNo === GATE){                     // строка про трек: ждём человека
+        el.appendChild(caret);                  // курсор мигает — видно, что пауза, а не конец
+        caret.classList.add('is-idle');
+        pending = function(){
+          if (mine !== run) return;             // язык переключили, пока ждали
+          caret.classList.remove('is-idle');
+          caret.remove();
+          pi++; si = 0; ci = 0;
+          setTimeout(step, PAUSE);
+        };
+        return;
+      }
+
+      pi++; si = 0;
+      setTimeout(step, PAUSE);
     })();
   }
 
